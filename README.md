@@ -18,9 +18,12 @@ git clone https://github.com/yourusername/aes256-tkinter.git](https://github.com
 cd aes256-tkinter
 
 3.	Install required Python packages:
-pip install pycryptodome
+   
+**pip install pycryptodome**
+
 Note: pycryptodome provides the Crypto module used for AES and PBKDF2.
-4.	Run the application:
+
+5.	Run the application:
 python aes_gui.py
 
 
@@ -37,12 +40,18 @@ Code Structure
 
 
 •	generate_key(password, salt) → Generates a 256-bit AES key using PBKDF2.
+
 •	encrypt_message(password, message) → Encrypts the message and returns a dictionary with salt, nonce, ciphertext, and tag.
+
 •	decrypt_message(password, encrypted_data) → Decrypts and verifies the encrypted data.
+
 •	GUI components: password entry, message entry, encrypted metadata display, decrypted output, encrypt/decrypt buttons.
+
 Security Notes
 •	Never use weak passwords; PBKDF2 strengthens them but cannot compensate for very weak choices.
+
 •	Always keep your encrypted metadata safe; losing the salt or nonce prevents decryption.
+
 •	AES EAX mode ensures both confidentiality and integrity; tampered messages will fail decryption.
 
 
